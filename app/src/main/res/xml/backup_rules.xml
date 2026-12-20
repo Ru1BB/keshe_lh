@@ -1,0 +1,9 @@
+<!-- backup_rules.xml  禁止云备份或设备迁移复制本地工资库。 -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="database" path="." />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="database" path="." />
+    </device-transfer>
+</data-extraction-rules>

@@ -1,0 +1,14 @@
+<!-- mark.xml  蓝色账册与勾形标记。 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="48dp" android:height="48dp" android:viewportWidth="48" android:viewportHeight="48">
+    <path android:pathData="M14,0H34Q48,0 48,14V34Q48,48 34,48H14Q0,48 0,34V14Q0,0 14,0Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:startX="12" android:startY="0" android:endX="30" android:endY="48"
+                android:startColor="#55ADFF" android:endColor="#1843D6" />
+        </aapt:attr>
+    </path>
+    <path android:fillColor="#B4EFFF" android:pathData="M9,12L22,16V37L9,33Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M25,16L39,11V32L25,37Z" />
+    <path android:fillColor="#2761EE" android:pathData="M27,24L29,22L31,24L35,18L37,20L31,28Z" />
+</vector>

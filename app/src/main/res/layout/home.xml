@@ -1,0 +1,22 @@
+<!-- home.xml  角色工作台的顶部栏、滚动内容区与底部导航。 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical">
+    <LinearLayout android:id="@+id/top" android:layout_width="match_parent" android:orientation="horizontal"
+        android:layout_height="53dp" android:gravity="center_vertical"
+        android:paddingStart="20dp" android:paddingEnd="16dp" />
+    <ScrollView android:id="@+id/scroll" android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true"
+        android:scrollbars="none">
+        <LinearLayout android:id="@+id/content" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="vertical"
+            android:paddingStart="20dp" android:paddingEnd="20dp" android:paddingBottom="18dp"
+            android:focusableInTouchMode="true" />
+    </ScrollView>
+    <cn.edu.salarybook.TabBar android:id="@+id/navigation"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp" android:layout_marginTop="6dp"
+        android:layout_marginBottom="10dp" android:minHeight="64dp"
+        android:padding="5dp" android:orientation="horizontal"
+        android:gravity="center_vertical" android:elevation="4dp" />
+</LinearLayout>

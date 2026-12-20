@@ -1,0 +1,62 @@
+<!-- wallet.xml  三层薪资卡片与白色账册。 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="192dp" android:height="135dp" android:viewportWidth="256" android:viewportHeight="180">
+    <path android:pathData="M17,92a111,80 0,1 0,222 0a111,80 0,1 0,-222 0">
+        <aapt:attr name="android:fillColor">
+            <gradient android:startX="128" android:startY="40" android:endX="128" android:endY="165"
+                android:startColor="#124E8EFF" android:endColor="#034E8EFF" />
+        </aapt:attr>
+    </path>
+    <path android:fillColor="#12132D96" android:pathData="M50,149C50,135 207,135 207,149C207,165 50,165 50,149Z" />
+    <group android:rotation="-14" android:pivotX="128" android:pivotY="90">
+    <path android:pathData="M66,29H175Q188,29 188,42V106Q188,118 175,118H66Q53,118 53,105V42Q53,29 66,29Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:startX="62" android:startY="29" android:endX="130" android:endY="97"
+                android:startColor="#9DEBFA" android:endColor="#2089FA" />
+        </aapt:attr>
+    </path>
+    <path android:fillColor="#BBFFFFFF" android:pathData="M70,42H99Q102,42 102,45T99,48H70Q67,48 67,45T70,42Z" />
+    </group>
+    <group android:rotation="9" android:pivotX="128" android:pivotY="90">
+    <path android:pathData="M78,31H190Q203,31 203,44V112Q203,125 190,125H78Q65,125 65,112V44Q65,31 78,31Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:startX="164" android:startY="31" android:endX="175" android:endY="90"
+                android:startColor="#AF9AFF" android:endColor="#6540DD" />
+        </aapt:attr>
+    </path>
+    <path android:fillColor="#AAFFFFFF" android:pathData="M185,54a7,7 0,1 1,0.1 0" />
+    <path android:fillColor="#88FFFFFF" android:pathData="M176,54a7,7 0,1 1,0.1 0" />
+    </group>
+    <path android:fillColor="#3572CE" android:pathData="M66,60H190Q206,60 206,76V129Q206,145 190,145H66Q50,145 50,129V76Q50,60 66,60Z" />
+    <path android:pathData="M66,58H190Q206,58 206,74V127Q206,143 190,143H66Q50,143 50,127V74Q50,58 66,58Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:startX="98" android:startY="56" android:endX="148" android:endY="143"
+                android:startColor="#579DFF" android:endColor="#113FCF" />
+        </aapt:attr>
+    </path>
+    <path android:pathData="M50,88C119,153 187,57 206,72V127Q206,143 190,143H66Q50,143 50,127Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:startX="80" android:startY="87" android:endX="202" android:endY="136"
+                android:startColor="#0057BFFF" android:endColor="#993575FF" />
+        </aapt:attr>
+    </path>
+    <path android:fillColor="#B9EDFF" android:pathData="M67,75L84,80V107L67,102Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M88,80L106,74V101L88,107Z" />
+    <path android:fillColor="#2860DB" android:pathData="M91,90L93,88L96,91L101,83L104,85L96,96Z" />
+    <path android:fillColor="#AAFFFFFF" android:pathData="M70,122H110Q113,122 113,125T110,128H70Q67,128 67,125T70,122ZM122,122H139Q142,122 142,125T139,128H122Q119,128 119,125T122,122Z" />
+    <path android:fillColor="#CF7D05" android:pathData="M191,154a29,29 0,1 1,0.1 0" />
+    <path android:pathData="M191,151a29,29 0,1 1,0.1 0">
+        <aapt:attr name="android:fillColor">
+            <gradient android:startX="178" android:startY="94" android:endX="200" android:endY="140"
+                android:startColor="#FFF5B4" android:endColor="#FFA909" />
+        </aapt:attr>
+    </path>
+    <path android:pathData="M191,147a25,25 0,1 1,0.1 0">
+        <aapt:attr name="android:fillColor">
+            <gradient android:startX="190" android:startY="102" android:endX="191" android:endY="147"
+                android:startColor="#FFB331" android:endColor="#FFE8A6" />
+        </aapt:attr>
+    </path>
+    <path android:fillColor="#8C4D00" android:pathData="M178,109H184L191,119L198,109H204L196,120H202V124H194V127H202V131H194V137H188V131H180V127H188V124H180V120H186Z" />
+</vector>

@@ -1,0 +1,7 @@
+<!-- ic_list.xml  薪资明细图标。 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:strokeColor="@color/accent" android:strokeWidth="1.8"
+        android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M5,4Q5,2 7,2H17Q19,2 19,4V22L15,20L12,22L9,20L5,22ZM9,8H15M9,12H15M9,16H12" />
+</vector>

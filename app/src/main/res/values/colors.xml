@@ -1,0 +1,17 @@
+<!-- colors.xml  浅色模式的文字、分组背景和交互色。 -->
+<resources>
+    <color name="surface">#F3F4F8</color>
+    <color name="panel">#FFFFFF</color>
+    <color name="ink">#17181C</color>
+    <color name="muted">#626674</color>
+    <color name="accent">#0063D9</color>
+    <color name="tint">#E6F0FF</color>
+    <color name="separator">#DCDDE4</color>
+    <color name="danger">#C52630</color>
+    <color name="field">#F2F3F7</color>
+    <color name="primary">#0064E2</color>
+    <color name="placeholder">#767987</color>
+    <color name="success">#097954</color>
+    <color name="alert">#935000</color>
+    <bool name="light_bars">true</bool>
+</resources>

@@ -1,0 +1,42 @@
+<!-- login.xml  账户入口、合并输入区和可切换的密码显示按钮。 -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fillViewport="true" android:scrollbars="none">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:paddingHorizontal="26dp" android:paddingVertical="24dp"
+        android:gravity="center_vertical" android:focusableInTouchMode="true">
+        <ImageView android:id="@+id/art" android:layout_width="match_parent" android:layout_height="162dp"
+            android:src="@drawable/wallet" android:contentDescription="@null" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/app_name" android:textColor="@color/ink" android:textStyle="bold"
+            android:textSize="34sp" android:gravity="center" android:contentDescription="@string/login" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/subtitle" android:gravity="center" android:textColor="@color/muted"
+            android:textSize="16sp" android:layout_marginTop="4dp" android:letterSpacing=".08" />
+        <LinearLayout android:id="@+id/card" android:orientation="vertical"
+            android:layout_marginTop="32dp" android:paddingStart="18dp" android:paddingEnd="10dp"
+            android:layout_width="match_parent" android:layout_height="wrap_content">
+            <EditText style="@style/LoginField" android:id="@+id/username" android:hint="@string/user"
+                android:drawableStart="@drawable/ic_person" android:drawableTint="@color/muted"
+                android:maxLength="24" android:autofillHints="username"
+                android:inputType="textNoSuggestions" android:imeOptions="actionNext" />
+            <View android:layout_width="match_parent" android:layout_height="1px"
+                android:layout_marginStart="38dp" android:background="@color/separator" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:gravity="center_vertical" android:orientation="horizontal">
+                <EditText style="@style/LoginField" android:id="@+id/password" android:hint="@string/pass"
+                    android:layout_width="0dp" android:layout_weight="1" android:maxLength="64"
+                    android:drawableStart="@drawable/ic_lock" android:drawableTint="@color/muted"
+                    android:autofillHints="password" android:inputType="textPassword" android:imeOptions="actionDone" />
+                <ImageView android:id="@+id/visibility" android:layout_width="48dp" android:layout_height="48dp"
+                    android:padding="13dp" android:tint="@color/muted" android:src="@drawable/ic_eye"
+                    android:contentDescription="@string/show_password" />
+            </LinearLayout>
+        </LinearLayout>
+        <TextView android:id="@+id/error" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:visibility="gone" android:textColor="@color/danger" android:gravity="center"
+            android:layout_marginTop="10dp" android:accessibilityLiveRegion="polite" />
+        <LinearLayout android:id="@+id/links" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" />
+    </LinearLayout>
+</ScrollView>
