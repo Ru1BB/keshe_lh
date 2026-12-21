@@ -9,7 +9,6 @@ import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
-import android.os.Build;
 import android.os.Bundle;
 import android.text.InputFilter;
 import android.text.InputType;
@@ -65,17 +64,7 @@ abstract class Screen extends Activity {
     void layout(int layout) {
         setContentView(layout);
         View root = findViewById(R.id.root);
-        if (Build.VERSION.SDK_INT >= 35) {
-            root.setOnApplyWindowInsetsListener((v, insets) -> {
-                android.graphics.Insets pad = insets.getInsets(
-                        android.view.WindowInsets.Type.systemBars() |
-                        android.view.WindowInsets.Type.displayCutout() |
-                        android.view.WindowInsets.Type.ime());
-                v.setPadding(pad.left, pad.top, pad.right, pad.bottom);
-                return insets;
-            });
-            root.requestApplyInsets();
-        }
+        // 目标 API 34 由系统处理状态栏和导航栏，键盘弹出时由 adjustResize 调整布局。
         int margin = Math.max(0, (getResources().getConfiguration().screenWidthDp - 540) / 2);
         View content = ((ViewGroup) root).getChildAt(0);
         if (layout == R.layout.home) {

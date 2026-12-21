@@ -1,4 +1,4 @@
-﻿薪册    Android 员工薪金管理软件
+﻿薪册 1.1.1    Android 员工薪金管理软件
 智能信息系统应用综合课程设计
 
 一、选择运行方式
@@ -8,17 +8,23 @@
 点击“选择演示账户”，选择一个角色，再点击“登录”。无需联网或安装数据库。
 手机建议预留 10 MB 供演示。这个 APK 是课程调试版，不要填入真实工资或常用密码。
 
-在电脑上运行并看代码
-1. 解压整个 ZIP。建议使用 D:\Course 这类简单的英文目录。
-2. 下载安装 Android Studio。下载地址为 https://developer.android.com/studio
-3. 进入 SDK Manager，安装 Android SDK Platform 35、Build-Tools 35.0.0、Platform-Tools。
-4. 用 Open 打开 SalaryBook 文件夹，确认其中有 settings.gradle。Gradle JDK 推荐 17。
-5. 首次联网完成 Gradle Sync。可选择 USB 调试的安卓手机，或用 Device Manager 创建一台 API 26 以上的手机模拟器。
-6. 选中 app 和运行设备，点绿色三角形 Run。若已有运行中的模拟器，也可直接拖入 APK。
+使用现有 VS Code 编译、安装和启动
+1. 解压后在 VS Code 打开包含 settings.gradle 的 SalaryBook 目录。克隆仓库时打开仓库根目录。
+2. 在终端执行 gradle --version，确认 Gradle 8.7 和 JVM 17。项目自动使用 Android Gradle Plugin 8.5.2。
+3. ANDROID_HOME 应指向包含 platforms/android-34、build-tools/34.0.0 和 platform-tools 的 SDK 根目录。
+   若未设置，在项目根目录新建 local.properties，写入 sdk.dir=D:/Android/Sdk，路径按实际情况修改。
+4. 连接一台已开启 USB 调试的安卓手机，允许调试授权。运行 adb devices，确认状态为 device。
+5. 选择“终端 → 运行任务 → 薪册 · 构建并运行”。仅编译时可按 Ctrl+Shift+B，无需连接手机。
 
-从零搭建，电脑磁盘建议预留 12–15 GB（接安卓手机）或 25–32 GB（含一个模拟器）。
-Google 最低可用磁盘要求分别为 8 GB 和 16 GB，详见 https://developer.android.com/studio/install?hl=zh-cn
-开发工具和模拟器需要另外下载。APK 不能直接作为 Windows 或 macOS 程序打开。
+也可在 VS Code 终端逐行运行以下命令。
+gradle assembleDebug
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+adb shell am start -n cn.edu.salarybook/.LoginActivity
+
+若系统未识别 gradle，Windows PowerShell 可把第一行换成 .\gradlew.bat assembleDebug。
+macOS 或 Linux 可改用 ./gradlew assembleDebug。Wrapper 在缓存为空时下载 Gradle 8.7。
+首次构建需联网获取缺少的插件与依赖。已有上述工具时，电脑建议额外预留 1–2 GB。
+无需另装 Android Studio 或模拟器。
 
 二、演示账户
 
@@ -30,7 +36,7 @@ Google 最低可用磁盘要求分别为 8 GB 和 16 GB，详见 https://develop
 登录时使用英文账号，中文姓名仅供资料显示和查询。另有普通员工 ben 和 zoe，密码均为 123456。
 新注册的员工和新增财务须设置独立的英文账号，限 1–24 个英文字母，不区分大小写。
 
-已安装上次提供的 1.0 版时，请直接覆盖安装 1.1 版，保留数据库。
+已安装此前提供的 1.0 或 1.1 版时，直接覆盖安装同签名的 1.1.1 版，保留数据库。
 原有自建账号如不符合英文规则或与预设账号冲突，将自动分配 membera 等英文账号。
 财务人员可按原姓名查询新账号。密码保持不变。卸载会丢失原本机数据。
 

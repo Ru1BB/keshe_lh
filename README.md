@@ -4,34 +4,34 @@
 
 ## 第一次运行
 
-### 只想看效果，有安卓手机
+### 已有 VS Code 和 Android SDK
 
-1. 从交付包取出 `SalaryBook.apk`，复制到 Android 8.0 或以上的安卓手机。
-2. 在手机的文件管理器打开 APK。系统若要求授权，仅在确认安装包来源后，临时允许当前文件管理器安装此应用，安装完成后关闭该权限。
-3. 打开“薪册”，点击“选择演示账户”，选普通员工 alice（陈晨），再点“登录”。也可以直接输入下表中的账号和密码。手机无须联网。
-4. 若要切换角色，点击右上角“退出”再登录。所有操作必须在同一台设备上进行，换设备不会同步数据。
+1.1.1 版使用 JDK 17、Gradle 8.7、Android Gradle Plugin 8.5.2、Android SDK Platform 34 和 Build-Tools 34.0.0。编译与目标 API 均为 34，手机最低支持 Android 8.0（API 26）。用现有 VS Code 和 ADB 就能开发和演示，无需另装 Android Studio、模拟器或数据库服务。
 
-### 电脑上开发或演示，从零安装
+1. 解压项目或克隆仓库，用 VS Code 打开包含 `settings.gradle` 和 `gradlew.bat` 的目录。Windows 可使用 `D:\Course\SalaryBook`。如果通过 Git 更新，请在自己的仓库目录执行 `git pull --ff-only`，先保留好本地修改。
+2. 在 VS Code 的终端执行 `gradle --version`，确认显示 Gradle 8.7 和 JVM 17。若版本不对，检查 `JAVA_HOME` 是否指向 JDK 17 的根目录。确认 `ANDROID_HOME` 指向包含 `platforms/android-34`、`build-tools/34.0.0` 和 `platform-tools` 的 SDK 根目录。若未设置该变量，可在项目根目录的 `local.properties` 中写一行 `sdk.dir=D:/Android/Sdk`，路径换成实际位置。此文件仅供本机使用。
+3. 连接一台已开启 USB 调试的安卓手机并确认授权，或启动已有模拟器。运行 `adb devices`，设备右侧应显示 `device`。如果找不到命令，请将 SDK 的 `platform-tools` 目录加入 PATH 并重启 VS Code。
+4. 打开 **终端 → 运行任务 → 薪册 · 构建并运行**，自动编译、覆盖安装并打开登录页。也可以按 **Ctrl+Shift+B** 只构建 APK。任务使用 PATH 中的 `gradle` 和 `adb`，以下命令可在终端逐行执行。
 
-1. 下载 [Android Studio](https://developer.android.com/studio?hl=zh-cn)，按默认向导安装。不要把项目直接从压缩包内打开。Windows 建议解压到简单的英文路径，如 `D:\Course\SalaryBook`。选择包含 `settings.gradle` 的目录。
-2. 在 Android Studio 的 **SDK Manager** 中安装 Android SDK Platform 35、Android SDK Build-Tools 35.0.0 和 Android SDK Platform-Tools。找不到具体版本时勾选 **Show Package Details**。Gradle JDK 推荐 17，也可选兼容的内置 JDK 21。项目自带 Gradle Wrapper，不需要单独安装 Gradle 或数据库软件。
-3. 单击 **Open**，选择 `SalaryBook`。等待 Gradle Sync 完成。首次同步需要联网，访问 Google Maven、Maven Central 和 Gradle 分发服务，可能需要数分钟。使用项目自带的版本即可。
-4. 选择运行设备。使用手机时，打开开发者选项与 USB 调试，连接数据线，在手机上确认调试授权。使用模拟器时，在 **Device Manager → Create Virtual Device** 新建一台手机，选择适合电脑架构、API 26 或更高的系统镜像，启动虚拟设备。PC 请选择支持硬件加速的镜像并开启虚拟化，Apple 芯片 Mac 请选择 ARM64 镜像。
-5. 选中 **app** 和设备，点击绿色 **Run**。只看成品时也可把 APK 拖到已经启动的安卓模拟器中。Windows 或 macOS 无法直接双击运行 APK。
+```sh
+gradle assembleDebug
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+adb shell am start -n cn.edu.salarybook/.LoginActivity
+```
 
-如果已经安装交付版，又要运行自行编译的版本，可能会因调试签名不同出现签名冲突。先确认演示数据可丢弃，再卸载旧版。卸载会删除本机工资和用户数据。
+本机已有 Gradle 8.7 时，直接使用 `gradle` 可复用本机安装。首次构建仍需联网获取缺少的 Android 插件和依赖。若只有 Gradle Wrapper，Windows PowerShell 可将第一行换成 `.\gradlew.bat assembleDebug`，macOS 或 Linux 可用 `./gradlew assembleDebug`。Wrapper 固定为 8.7，在其缓存为空时会下载一份同版本的发行包。如果只想生成 APK，只执行第一行即可。
+
+### 在手机上直接演示
+
+下载交付包里的 `SalaryBook.apk`，在 Android 8.0 或更高版本的设备上打开并安装。进入“选择演示账户”，选择普通员工 `alice`，再点“登录”。右上角“退出”可切换角色。数据保存在本机，请在同一台设备验收。
+
+已安装此前提供的 1.1 版时，可以直接覆盖安装同签名的 1.1.1 版。自行编译的 APK 会使用本机的调试密钥，签名可能与交付包不同。若安装提示 `INSTALL_FAILED_UPDATE_INCOMPATIBLE`，请改用原签名的 APK 或另一台测试设备。卸载或清除数据会删除本机账户和工资记录。
 
 ## 磁盘空间
 
-| 使用方式 | 官方最低可用磁盘空间 | 建议预留 |
-| --- | --- | --- |
-| 直接把 APK 安装到安卓手机 | 电脑无需开发工具 | 手机预留 10 MB 供小规模演示使用 |
-| 从零装 Android Studio，接安卓手机 | 8 GB | 电脑 12–15 GB |
-| 从零装 Android Studio，加一个模拟器 | 16 GB | 电脑 25–32 GB |
+已有 SDK 和 Gradle 时，建议电脑额外预留 **1–2 GB** 用于编译和依赖缓存。只安装成品时，手机预留 10 MB 即可进行小规模演示。
 
-依据 [Google 的 Android Studio 安装要求](https://developer.android.com/studio/install?hl=zh-cn)。以上是磁盘空间，内存另计。Studio 加模拟器的官方最低内存为 16 GB。若电脑存储或内存较紧张，优先选择真机。
-
-**本次 Linux 构建实测** 交付的调试 APK 为 106,123 字节，约 103.6 KiB。生成应用、测试包并执行 Lint 后，项目内构建目录约 16 MiB。单独的 Gradle 用户目录约 607 MiB，含 Gradle 8.9 与依赖缓存。SDK 平台、构建工具和平台工具合计约 311 MiB。测试使用的 Android 9 x86 系统镜像约 2.7 GiB，模拟器程序约 853 MiB，虚拟设备数据当时约 354 MiB。这些数值只描述本次命令行环境，未计入 Android Studio 本体。不同系统镜像、更新、快照和编译缓存会改变实际占用，表中的预留量已考虑余量。
+本次在 Linux 的独立 SDK 目录使用 JDK 17 和 Gradle 8.7 验证。调试 APK 为 78,456 字节（约 76.6 KiB）。构建应用和测试包并执行 Lint 后，`app/build` 约 16 MiB，Gradle 依赖及相关缓存约 443 MiB。另行验证 Wrapper 时，Gradle 8.7 发行包解压后约 143 MiB。SDK 平台、Build-Tools 和 Platform-Tools 合计约 311 MiB。已有的工具无须重复安装，实际增量由本机缓存决定。
 
 ## 演示账户
 
@@ -44,7 +44,7 @@
 
 另外两名普通员工为顾言（`ben`）和赵悦（`zoe`），初始密码均为 `123456`。登录时仅输入英文账号和密码。普通员工可以自助注册，管理员可以创建财务人员。英文账号要求 1–24 个英文字母，不区分大小写。姓名可填中文。两者分别查重。人员检索支持姓名或英文账号，部门和性别可同时筛选。
 
-### 从 1.0 升级到 1.1
+### 从 1.0 升级到 1.1 或更高版本
 
 安装过上次提供的 APK 时，直接覆盖安装同签名的新版。第一次访问数据库时，程序会保留原有人员、密码、工资和审核记录。演示账号改用上表中的英文名。旧版自建账户若原名是符合规则且不与预置账号冲突的英文名，会保留该名称作为登录账号。其他自建账户会依次分配 `membera`、`memberb` 等未使用的账号。可用财务账户登录，在“人员查询”中按原姓名查找，姓名下方会显示新账号。请勿先卸载旧版或清空数据。
 
@@ -72,22 +72,12 @@
 
 ### 命令行验证
 
-先安装上列 SDK，并设置 ANDROID_HOME 和 JAVA_HOME。Windows PowerShell 用以下命令。
-
-```powershell
-.\gradlew.bat assembleDebug lintDebug
-.\gradlew.bat connectedDebugAndroidTest
-```
-
-macOS 和 Linux 在工程目录运行以下命令。
+在工程目录执行以下命令。第一行用于编译应用、测试包并运行 Lint，无需手机。第二行运行设备测试，需要一台已连接的测试设备。Gradle 可能重新安装或卸载应用，请勿使用保存重要数据的设备。
 
 ```sh
-chmod +x gradlew
-./gradlew assembleDebug lintDebug
-./gradlew connectedDebugAndroidTest
+gradle assembleDebug assembleDebugAndroidTest lintDebug
+gradle connectedDebugAndroidTest
 ```
-
-第二条 Gradle 命令需要已连接的测试设备或正在运行的模拟器。建议在专用测试设备上执行，Gradle 可能重新安装或卸载应用。APK 输出在 `app/build/outputs/apk/debug/app-debug.apk`。Gradle 插件为 8.7.3，Gradle 为 8.9，编译及目标 SDK 为 35，最低 SDK 为 26。
 
 ## 整理提交材料
 
